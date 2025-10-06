@@ -1,0 +1,44 @@
+{
+    "manifest_version": 3,
+    "name": "Humble Fax Extension",
+    "description": "The easiest way to send and receive faxes with your computer, email or phone",
+    "version": "1.0",
+    "icons": {
+        "16": "assets/icon-16.png",
+        "32": "assets/icon-32.png",
+        "48": "assets/icon-48.png",
+        "128": "assets/icon-128.png"
+    },
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": {
+            "16": "assets/icon-16.png",
+            "32": "assets/icon-32.png",
+            "48": "assets/icon-48.png",
+            "128": "assets/icon-128.png"
+        }
+    },
+    "background": {
+        "service_worker": "background/background.js",
+        "type": "module"
+    },
+    "options_page": "options/options.html",
+    "permissions": [
+        "storage",
+        "scripting",
+        "tabs",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "<all_urls>","http://*/*", "https://*/*", "http://*.google.com/"
+    ],
+    "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["libs/smtp.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

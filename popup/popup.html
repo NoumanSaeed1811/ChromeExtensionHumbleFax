@@ -1,0 +1,42 @@
+<!-- popup/popup.html -->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HumbleFax — Send PDF</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h2>Send PDF Through HumbleFax</h2>
+    <!-- Auto-detected file preview -->
+    <div id="filePreview" class="file-preview hidden" aria-live="polite">
+      <p><strong>Detected File:</strong> <span id="fileName">—</span></p>
+      <p><strong>Size:</strong> <span id="fileSize">—</span></p>
+    </div>
+
+    <!-- Form fields (only show when PDF detected) -->
+    <div id="formFields" class="hidden">
+      <input id="emailInput" type="email" placeholder="Recipient Email" />
+      <input id="faxInput" type="text" placeholder="Fax Number (with country code)" />
+      <input id="subjectInput" type="text" placeholder="Subject" />
+      <textarea id="bodyInput" placeholder="Message for cover page"></textarea>
+
+      <div class="buttons">
+        <button id="sendFaxBtn">Send via Fax</button>
+        <button id="sendEmailBtn">Send via Email</button>
+      </div>
+    </div>
+
+    <div id="status" class="status" aria-live="polite"></div>
+  </div>
+
+  <script src="../utils/fileUtil.js" defer></script>
+  <script type="module" src="popup.js" defer></script>
+  <!-- <script src="../libs/smtp.js"></script> -->
+</body>
+
+</html>
