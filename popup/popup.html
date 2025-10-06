@@ -10,15 +10,17 @@
 </head>
 
 <body>
-  <div class="container">
+  <!-- PAGE 1: MAIN POPUP -->
+  <div id="mainPage" class="container">
     <h2>Send PDF Through HumbleFax</h2>
+
     <!-- Auto-detected file preview -->
     <div id="filePreview" class="file-preview hidden" aria-live="polite">
       <p><strong>Detected File:</strong> <span id="fileName">—</span></p>
       <p><strong>Size:</strong> <span id="fileSize">—</span></p>
     </div>
 
-    <!-- Form fields (only show when PDF detected) -->
+    <!-- Form fields -->
     <div id="formFields" class="hidden">
       <input id="emailInput" type="email" placeholder="Recipient Email" />
       <input id="faxInput" type="text" placeholder="Fax Number (with country code)" />
@@ -32,11 +34,20 @@
     </div>
 
     <div id="status" class="status" aria-live="polite"></div>
+
+    <button id="openSettingsBtn" class="settings-btn">⚙️ Configuration</button>
   </div>
 
+  <!-- PAGE 2: SETTINGS PAGE -->
+  <div id="settingsPage" class="hidden">
+    <h3>⚙️ SendGrid Configuration</h3>
+    <input id="apiKeyInput" type="password" placeholder="SendGrid API Key" />
+    <input id="fromEmailInput" type="email" placeholder="Verified From Email" />
+    <button id="saveSettingsBtn">Save Settings</button>
+    <button id="backToMainBtn">← Back</button>
+  </div>
   <script src="../utils/fileUtil.js" defer></script>
   <script type="module" src="popup.js" defer></script>
-  <!-- <script src="../libs/smtp.js"></script> -->
 </body>
 
 </html>

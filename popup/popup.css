@@ -275,3 +275,136 @@ button:disabled {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Settings Page Styles */
+#settingsPage {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 12px;
+  height: calc(100% - 24px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+#settingsPage h2 {
+  color: #1a202c;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: -0.2px;
+}
+
+#settingsPage input[type="password"],
+#settingsPage input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: #fafbfc;
+  color: #1a202c;
+}
+
+#settingsPage input:focus {
+  outline: none;
+  border-color: #94a3b8;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.1);
+}
+
+#settingsPage input::placeholder {
+  color: #94a3b8;
+}
+
+#saveSettingsBtn {
+  width: 100%;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  background: #5b7a9e;
+  color: #ffffff;
+}
+
+#saveSettingsBtn:hover {
+  background: #4d6a87;
+  box-shadow: 0 2px 8px rgba(91, 122, 158, 0.3);
+}
+
+#saveSettingsBtn:active {
+  transform: scale(0.98);
+}
+
+#saveSettingsBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+#backToMainBtn {
+  width: 100%;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+#backToMainBtn:hover {
+  background: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#backToMainBtn:active {
+  transform: scale(0.98);
+}
+
+#saveStatus {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+  font-weight: 500;
+  animation: slideIn 0.3s ease;
+}
+
+#saveStatus:empty {
+  display: none;
+}
+
+#saveStatus.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+#saveStatus.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+#saveStatus.info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
